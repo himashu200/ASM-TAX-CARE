@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>ASM TAX CARE | Tax Consultation Experts</title>
+  <!-- Google Fonts & simple reset -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f8fafc;
+      color: #0f172a;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    /* container utility */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* header / nav */
+    .navbar {
+      background: #ffffff;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.03), 0 1px 2px rgba(0,0,0,0.05);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(2px);
+      background: rgba(255,255,255,0.96);
+    }
+    .nav-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      padding: 1rem 0;
+    }
+    .logo h1 {
+      font-size: 1.7rem;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      background: linear-gradient(135deg, #1e3c72, #2b4f8c);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+    .logo p {
+      font-size: 0.75rem;
+      color: #2c5f2d;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 1.8rem;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 600;
+      color: #1e293b;
+      transition: 0.2s;
+      font-size: 1rem;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      color: #2c6e9e;
+      border-bottom: 2px solid #2c6e9e;
+      padding-bottom: 4px;
+    }
+    .mobile-menu {
+      display: none;
+      font-size: 1.6rem;
+      cursor: pointer;
+    }
+
+    /* hero section */
+    .hero {
+      background: linear-gradient(105deg, #eef2f9 0%, #ffffff 100%);
+      padding: 3rem 0 3rem 0;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .hero-grid {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+    .hero-content {
+      flex: 1;
+    }
+    .hero-content h2 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: #0f3b5f;
+      margin-bottom: 1rem;
+    }
+    .hero-content p {
+      font-size: 1.1rem;
+      color: #2d3e50;
+      margin-bottom: 1.8rem;
+    }
+    .contact-hero {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-block;
+      background: #1f5e3a;
+      color: white;
+      padding: 0.75rem 1.6rem;
+      border-radius: 40px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.2s;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid #1f5e3a;
+      color: #1f5e3a;
+    }
+    .btn-outline:hover {
+      background: #1f5e3a;
+      color: white;
+    }
+    .btn:hover {
+      background: #0f4529;
+      transform: translateY(-2px);
+    }
+    .hero-stats {
+      flex: 0.8;
+      background: white;
+      padding: 1.8rem;
+      border-radius: 32px;
+      box-shadow: 0 20px 30px -12px rgba(0,0,0,0.08);
+    }
+    .info-badge {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      margin-bottom: 1rem;
+      font-size: 1rem;
+    }
+    .info-badge i {
+      width: 32px;
+      color: #1f5e3a;
+      font-size: 1.3rem;
+    }
+
+    /* sections */
+    section {
+      padding: 4rem 0;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .section-title {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 2rem;
+      position: relative;
+      display: inline-block;
+    }
+    .section-title:after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 0;
+      width: 60px;
+      height: 4px;
+      background: #2c6e9e;
+      border-radius: 4px;
+    }
+    .about-text {
+      font-size: 1.1rem;
+      max-width: 800px;
+      background: #ffffffd9;
+      padding: 1.2rem;
+      border-radius: 24px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+    }
+    .contact-details {
+      background: white;
+      border-radius: 28px;
+      padding: 1.8rem 2rem;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: space-between;
+    }
+    .contact-card {
+      flex: 1;
+      min-width: 200px;
+    }
+    .contact-card i {
+      font-size: 1.8rem;
+      color: #1f5e3a;
+      margin-bottom: 0.8rem;
+    }
+    .contact-card h4 {
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+    }
+    .address-block {
+      font-style: normal;
+      line-height: 1.6;
+    }
+    hr {
+      margin: 2rem 0;
+    }
+    .legal-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      margin-top: 1.5rem;
+    }
+    .legal-card {
+      background: white;
+      border-radius: 24px;
+      padding: 1.8rem;
+      flex: 1;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+      transition: 0.2s;
+    }
+    .legal-card h3 {
+      margin-bottom: 1rem;
+      color: #1e3c72;
+    }
+    .legal-card p, .legal-card li {
+      font-size: 0.95rem;
+      color: #2c3e50;
+    }
+    .legal-card ul {
+      padding-left: 1.2rem;
+      margin: 0.8rem 0;
+    }
+    footer {
+      background: #0f172a;
+      color: #cbd5e1;
+      padding: 2rem 0;
+      text-align: center;
+    }
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1rem;
+    }
+    .copyright {
+      font-size: 0.85rem;
+    }
+    .footer-links a {
+      color: #cbd5e1;
+      margin: 0 0.8rem;
+      text-decoration: none;
+      font-size: 0.85rem;
+    }
+    .footer-links a:hover {
+      color: white;
+    }
+    @media (max-width: 760px) {
+      .nav-links {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        gap: 0.8rem;
+        padding: 1rem 0;
+      }
+      .nav-links.show {
+        display: flex;
+      }
+      .mobile-menu {
+        display: block;
+      }
+      .hero-grid {
+        flex-direction: column;
+      }
+      .contact-details {
+        flex-direction: column;
+      }
+      .legal-grid {
+        flex-direction: column;
+      }
+      .section-title {
+        font-size: 1.7rem;
+      }
+    }
+    button {
+      background: none;
+      border: none;
+    }
+    .map-mock {
+      margin-top: 1rem;
+      background: #eef2ff;
+      border-radius: 20px;
+      padding: 1rem;
+      font-size: 0.85rem;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+<header class="navbar">
+  <div class="container nav-container">
+    <div class="logo">
+      <h1>ASM TAX CARE</h1>
+      <p>📍 Tax Consultation · Compliance · Advisory</p>
+    </div>
+    <div class="mobile-menu" id="mobileMenuBtn">
+      <i class="fas fa-bars"></i>
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home" class="nav-link active">Home</a></li>
+      <li><a href="#about" class="nav-link">About</a></li>
+      <li><a href="#contact" class="nav-link">Contact</a></li>
+      <li><a href="#privacy" class="nav-link">Privacy Policy</a></li>
+      <li><a href="#terms" class="nav-link">Terms & Conditions</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+  <!-- Home Section (Hero) -->
+  <section id="home" style="padding-top: 2rem; border-bottom: none;">
+    <div class="container hero">
+      <div class="hero-grid">
+        <div class="hero-content">
+          <h2>Expert Tax Consultation <br>for Individuals & Businesses</h2>
+          <p>Save taxes, stay compliant, and grow with confidence. ASM TAX CARE provides professional tax advisory, return filing, and strategic planning tailored to you.</p>
+          <div class="contact-hero">
+            <a href="tel:9376657333" class="btn"><i class="fas fa-phone-alt"></i> Call: 9376657333</a>
+            <a href="mailto:ARS_MEMON@YAHOO.COM" class="btn btn-outline"><i class="fas fa-envelope"></i> Email Now</a>
+          </div>
+        </div>
+        <div class="hero-stats">
+          <div class="info-badge"><i class="fas fa-building"></i> <span>Nature: Tax Consultation</span></div>
+          <div class="info-badge"><i class="fas fa-map-marker-alt"></i> <span>Himatnagar, Gujarat</span></div>
+          <div class="info-badge"><i class="fas fa-clock"></i> <span>Mon-Sat: 10 AM - 7 PM</span></div>
+          <div class="info-badge"><i class="fas fa-shield-alt"></i> <span>100% Confidential Advice</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Us Section -->
+  <section id="about">
+    <div class="container">
+      <h2 class="section-title">About ASM TAX CARE</h2>
+      <div class="about-text">
+        <p style="margin-bottom: 1rem;"><strong>ASM TAX CARE</strong> is a dedicated tax consultation firm based in Himatnagar, Gujarat. We specialize in end-to-end tax planning, income tax return filing, GST consultancy, and compliance management. With years of practical experience, our goal is to simplify taxation for our clients and help them make informed financial decisions.</p>
+        <p>We believe in transparent, ethical, and result-driven tax strategies — whether you're an individual salaried employee, a freelancer, or a growing enterprise. Our approach combines deep domain knowledge with a personalized touch, ensuring maximum tax savings within legal frameworks.</p>
+        <p style="margin-top: 1rem;"><i class="fas fa-check-circle" style="color:#1f5e3a;"></i> Registered tax consultant | <i class="fas fa-check-circle" style="color:#1f5e3a;"></i> Client-first approach | <i class="fas fa-check-circle" style="color:#1f5e3a;"></i> Affordable & reliable</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Information page (dedicated contact block) -->
+  <section id="contact">
+    <div class="container">
+      <h2 class="section-title">Get in Touch</h2>
+      <div class="contact-details">
+        <div class="contact-card">
+          <i class="fas fa-phone-alt"></i>
+          <h4>Call / WhatsApp</h4>
+          <p><a href="tel:9376657333" style="text-decoration: none; color:#0f3b5f; font-weight:600;">+91 9376657333</a></p>
+        </div>
+        <div class="contact-card">
+          <i class="fas fa-envelope"></i>
+          <h4>Email</h4>
+          <p><a href="mailto:ARS_MEMON@YAHOO.COM" style="word-break: break-all;">ARS_MEMON@YAHOO.COM</a></p>
+        </div>
+        <div class="contact-card">
+          <i class="fas fa-map-pin"></i>
+          <h4>Visit Our Office</h4>
+          <address class="address-block">
+            Flat/Door/Block No. 1ST FLOOR, HARADWALA BUILDING,<br>
+            NEAR POWER HOUSE, HAJIPURA,<br>
+            City: HIMATNAGAR, District: SABAR KANTHA,<br>
+            Gujarat - 383001
+          </address>
+        </div>
+      </div>
+      <div class="map-mock">
+        <i class="fas fa-location-dot"></i> Landmark: Near Power House, Hajipura, Himatnagar. Easy access from main road.
+      </div>
+    </div>
+  </section>
+
+  <!-- Privacy Policy Section -->
+  <section id="privacy">
+    <div class="container">
+      <h2 class="section-title">Privacy Policy</h2>
+      <div class="legal-grid">
+        <div class="legal-card" style="flex:1;">
+          <h3><i class="fas fa-lock"></i> Information Collection</h3>
+          <p>ASM TAX CARE collects personal information such as name, contact details, financial data (only for tax filing) when voluntarily provided by clients. We respect your privacy and do not share sensitive data with third parties without explicit consent, except as required by law.</p>
+          <h3 style="margin-top: 1rem;"><i class="fas fa-database"></i> Use of Data</h3>
+          <p>Your information is used solely for tax consultation, return preparation, compliance, and to communicate important updates. We implement industry-standard security measures to protect your data.</p>
+          <h3 style="margin-top: 1rem;"><i class="fas fa-cookie-bite"></i> Cookies & Tracking</h3>
+          <p>Our website uses basic cookies to improve user experience. No third-party advertising trackers are deployed. You may disable cookies via browser settings.</p>
+          <p style="margin-top: 1rem;"><strong>Data Retention:</strong> We retain client records as mandated by Indian tax laws (typically 6-8 years) and securely dispose after the retention period.</p>
+        </div>
+        <div class="legal-card">
+          <h3><i class="fas fa-user-shield"></i> Your Rights</h3>
+          <p>You have the right to access, correct, or request deletion of your personal data (subject to legal obligations). For any privacy concerns, contact us at <strong>ARS_MEMON@YAHOO.COM</strong> or call <strong>9376657333</strong>.</p>
+          <p>This policy may be updated occasionally; the latest version will always be posted on this page.</p>
+          <p style="margin-top: 1rem;"><i class="fas fa-calendar-alt"></i> Effective: 1st April 2025</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Terms & Conditions Section -->
+  <section id="terms">
+    <div class="container">
+      <h2 class="section-title">Terms & Conditions</h2>
+      <div class="legal-grid">
+        <div class="legal-card">
+          <h3>1. Scope of Services</h3>
+          <p>ASM TAX CARE provides tax consultation, return filing assistance, and advisory. While we strive for accuracy, final responsibility for tax submissions rests with the client. We recommend reviewing all documents before submission.</p>
+          <h3>2. Confidentiality</h3>
+          <p>All client interactions and data are kept strictly confidential. We do not disclose any financial or personal details without prior permission unless mandated by court or statutory authority.</p>
+          <h3>3. Limitation of Liability</h3>
+          <p>Our liability is limited to the professional fee paid for the specific service. We are not liable for indirect losses, penalties arising from client-provided incorrect information, or changes in tax laws after filing.</p>
+        </div>
+        <div class="legal-card">
+          <h3>4. Payment & Refund</h3>
+          <p>Consultation fees are due as agreed. No refunds for services already rendered (e.g., return filing completed). For ongoing advisory, refunds may be considered on a pro-rata basis if requested within 7 days.</p>
+          <h3>5. Governing Law</h3>
+          <p>These terms are governed by the laws of India, and any disputes shall be subject to the jurisdiction of courts in Himatnagar, Gujarat.</p>
+          <h3>6. Amendments</h3>
+          <p>ASM TAX CARE reserves the right to modify these terms at any time. Continued use of our services implies acceptance of revised terms.</p>
+          <p><i class="fas fa-gavel"></i> For any disputes, kindly contact us first to resolve amicably.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Footer with copyright by ASM TAX CARE -->
+<footer>
+  <div class="container footer-content">
+    <div class="copyright">
+      © <span id="currentYear"></span> ASM TAX CARE. All rights reserved.
+    </div>
+    <div class="footer-links">
+      <a href="#privacy">Privacy Policy</a> |
+      <a href="#terms">Terms & Conditions</a> |
+      <a href="#contact">Contact Us</a>
+    </div>
+    <div>
+      <i class="fas fa-phone-small"></i> +91 9376657333
+    </div>
+  </div>
+  <div style="margin-top: 1rem; font-size: 0.7rem; opacity: 0.7;">
+    Tax consultation experts — Himatnagar, Gujarat
+  </div>
+</footer>
+
+<script>
+  // mobile menu toggle
+  const mobileBtn = document.getElementById('mobileMenuBtn');
+  const navLinks = document.getElementById('navLinks');
+  mobileBtn.addEventListener('click', () => {
+    navLinks.classList.toggle('show');
+  });
+
+  // close mobile menu on link click
+  document.querySelectorAll('.nav-link').forEach(link => {
+    link.addEventListener('click', () => {
+      navLinks.classList.remove('show');
+    });
+  });
+
+  // active link highlighting on scroll
+  const sections = document.querySelectorAll('section[id]');
+  const navItems = document.querySelectorAll('.nav-link');
+  function setActiveLink() {
+    let scrollPos = window.scrollY + 120;
+    sections.forEach(section => {
+      const sectionTop = section.offsetTop;
+      const sectionBottom = sectionTop + section.offsetHeight;
+      if (scrollPos >= sectionTop && scrollPos < sectionBottom) {
+        const currentId = section.getAttribute('id');
+        navItems.forEach(link => {
+          link.classList.remove('active');
+          if (link.getAttribute('href') === `#${currentId}`) {
+            link.classList.add('active');
+          }
+        });
+      }
+    });
+  }
+  window.addEventListener('scroll', setActiveLink);
+  window.addEventListener('load', setActiveLink);
+  
+  // set current year in footer
+  document.getElementById('currentYear').innerText = new Date().getFullYear();
+  
+  // smooth scroll for all anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const targetId = this.getAttribute('href');
+      if (targetId === "#" || targetId === "") return;
+      const targetElement = document.querySelector(targetId);
+      if (targetElement) {
+        e.preventDefault();
+        targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+</script>
+</body>
+</html>
